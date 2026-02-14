@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín 💖</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }.card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        max-width: 400px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        min-height: 60px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 25px;
+        background-color: white;
+        color: #ff4e8a;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ffe6f0;
+        transform: scale(1.05);
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+
+</head>
+<body><div class="card">
+    <h1>💘 Feliz San Valentín 💘</h1>
+    <p id="frase">Haz clic para descubrir algo bonito...</p>
+    <button onclick="mostrarFrase()">Mostrar frase 💖</button>
+</div>
+
+<script>
+    const frases = [
+        "Eres la casualidad más bonita que llegó a mi vida.",
+        "Si el amor tuviera nombre, llevaría el tuyo.",
+        "Contigo, cualquier día se siente como San Valentín.",
+        "Tus abrazos son mi lugar favorito en el mundo.",
+        "Desde que llegaste, todo tiene más color.",
+        "No necesito un para siempre perfecto, solo uno contigo.",
+        "Eres mi pensamiento favorito cada día."
+    ];
+
+    function mostrarFrase() {
+        const frase = frases[Math.floor(Math.random() * frases.length)];
+        document.getElementById("frase").textContent = frase;
+        crearCorazon();
+    }
+
+    function crearCorazon() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
